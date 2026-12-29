@@ -1,0 +1,32 @@
+﻿:root {
+  --sans: "Segoe UI", system-ui, sans-serif;
+  font-family: var(--sans);
+  --page-title: clamp(21px, 2vw, 26px);
+  --section-title: clamp(16px, 1.45vw, 19px);
+  --brand-size: clamp(19px, 1.9vw, 24px);
+  --feature-size: clamp(11px, 1vw, 13px);
+  font-size: 14px;
+  line-height: 1.45;
+  color: #101533;
+  background: #fdfaf8;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+#root { container-type: inline-size; min-height: 100dvh; display: flex; flex-direction: column }
+button, input { font: inherit; color: inherit }
+button { cursor: pointer }
+
+
+@media (pointer: coarse) {
+  #root :is(input:not([type="radio"], [type="file"]), select, textarea) {
+    font-size: max(16px, 1em);
+  }
+  .desk :is(.solid, .account-control > button, .edit-tools button, .row-menu > button, .row-actions > button, .settings-tabs button, .review-grid button[aria-pressed]) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .desk .edit-tools button { padding-inline: 8px }
+  .desk .preview-tools button[type] { min-width: 40px; min-height: 40px }
+  .desk .flow .preview-tools span { min-width: 0 }
+  .desk .filters label, .desk .search-projects, .desk .help-search { min-height: 44px }
+}

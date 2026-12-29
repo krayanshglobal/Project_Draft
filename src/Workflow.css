@@ -1,0 +1,90 @@
+﻿.flow { margin-top: 6px; font-size: 14px }
+.flow-row, .flow-actions, .stage, .check-row, .uploads > div, .edit-tools {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.flow .box { padding: clamp(12px,1.3vw,20px); min-width: 0 }
+.flow h2 { margin: 0 0 5px }
+.flow h3 { font-size: 15px }
+.flow button:not(.solid, .close) { border: 1px solid #3d419a; font-weight: 600; color: #171d69; padding: 8px 15px; justify-content: center }
+.flow button:disabled { opacity: .65 }
+.flow .stage { margin: 14px 0 18px; gap: 18px }
+.stage > div { flex: 1; min-width: 205px }
+.stage > div:first-child { border-right: 1px solid #dbe2ee; padding-right: 12px }
+.stage .meter { margin-bottom: 0 }
+.flow-actions { margin: 20px 0; justify-content: flex-end }
+.flow-actions button:first-child { margin-right: auto }
+.detail-grid,.template-grid,.template-sample,.review-grid,.final-grid { display:grid; gap:16px; grid-template-columns: repeat(2,minmax(0,1fr)) }
+.detail-grid > div { display: flex; flex-direction: column; gap: 13px }
+.detail-block { display: flex; flex-direction: column; flex: 1 0 auto; border:1px solid #cbd5e7; border-radius: 12px; overflow:hidden; background:white; margin:0 }
+.detail-block > span { display:flex; align-items:center; gap:7px; padding:8px 13px; background:linear-gradient(100deg,#e6faf6,#e9efff 35%); font-weight:700; font-size:14px }
+.detail-block b { color: #c52e44 }
+.detail-block i { color:#007668; font-style:normal; font-size:17px; line-height:1 }
+.flow textarea { display:block; font: 400 14px/1.45 var(--sans); color:inherit; padding:9px; border:1px solid #c4cfe0; border-radius:8px; resize:vertical; width:100% }
+.detail-block textarea { margin:10px; margin-bottom:0; flex:1 0 auto; width:calc(100% - 20px) }
+.detail-block output { font-size:11px; font-weight:400; color:#495672; text-align:right; padding:3px 14px 6px }
+.uploads { margin:10px; font-size:12px }
+.uploads label { display:grid; justify-items:center; gap:4px; cursor:pointer; padding:15px 6px; text-align:center; background:#fafbff; border:1px dashed #818ece; border-radius:10px }
+.uploads label:focus-within { outline:2px solid teal }
+.uploads input { position:absolute; width:1px; height:1px; opacity:0 }
+.uploads svg { color:#252e91; width:34px }
+.uploads span,.flow-row > span { font-size:12px; font-weight:400; color:#53617d }
+.uploads > div { background:#edf3ff; border-radius:8px; margin-top:5px; padding:4px }
+.flow .uploads button:not(.solid) { border:0; padding:4px; max-width:65% }
+.template-grid { grid-template-columns: 0.85fr 1.15fr; margin-top:16px }
+.format-option { display:flex; align-items:center; gap:18px; border:1px solid #cbd5e7; background:white; padding:20px; margin-bottom:12px; border-radius:12px; cursor:pointer; font-weight:400 }
+.format-option:has(:checked) { border-color:#00a58e; background:#f3fffc }
+.format-option input { flex:none; width:18px; height:18px; accent-color:teal }
+.format-option strong,.check-row strong { font-size:15px; margin-bottom:5px }
+.template-sample { align-items:center; margin-top:12px; font-size:13px }
+.mini-paper { padding:18px; font-size:11px; box-shadow:0 2px 10px #16265426; border:1px solid #c2d3ec; background:radial-gradient(ellipse 48% 12% at top left,#c4e4ff 99%,white) }
+.mini-paper hr { border:0; border-top:1px solid #adccea; margin:15px 0 }
+.mini-paper ol { padding-left:16px }
+.template-sample .solid { margin-top:20px }
+.review-grid { grid-template-columns: minmax(155px,1fr) minmax(0,2.5fr) minmax(165px,1.15fr); gap:10px }
+.flow .review-grid button[aria-pressed] { width:100%; margin-top:10px; padding:10px; justify-content:space-between; border-color:#dce2ee; font-size:13px; color:inherit; font-weight:500 }
+.review-grid button span {color:#007967}
+.flow button[aria-pressed=true] { background:#cef7ef; box-shadow:inset 4px 0 #009987 }
+.edit-tools { justify-content:start; gap:2px; border:1px solid #dae1eb; background:#fafbff; padding:4px; border-radius:8px 8px 0 0 }
+.flow .edit-tools button[type] { border:0; padding:6px; font-size:12px }
+.writing { min-height:300px; max-height:460px; overflow:auto; padding:10px; border:1px solid #dae1eb; border-top:none; line-height:1.55 }
+.writing:focus { outline:2px solid #139585 }
+.flow table { width:100%; border-collapse:collapse; font-size:12px; table-layout:fixed; margin:12px 0 }
+.flow :is(th,td) { padding:7px; border:1px solid #cdd7e9 }
+.flow th {background:#e4edff}
+.guidance {font-size:13px}
+.guidance h2 { background:#e0faf4; padding:8px; border-radius:7px; margin-bottom:16px }
+.guidance p {margin-block:16px}
+.notice,.guidance p:last-child {background:#eaf0ff; padding:10px; border-radius:8px}
+.final-grid { grid-template-columns:1.3fr 1fr }
+.paper-scroll { height:380px; overflow:auto; background:#eaedf2; padding:16px; margin-top:10px }
+.paper { background:white; padding:24px; font-size:13px; box-shadow:0 1px 5px #14234b1c }
+.paper > h2,.paper > p { text-align:center }
+.paper > p {color:teal; margin:15px 0}
+.paper h3 { color:#182461; margin-bottom:6px }
+.check-row { margin-top:12px; padding:14px 10px; border-radius:10px; border:1px solid #d9e1ef; font-size:12px }
+.check-row span { flex:1 }
+.flow dialog { width:min(760px,94vw); padding:20px }
+.flow dialog .paper { box-shadow:none }
+@media (max-width:1150px) {
+  .review-grid { grid-template-columns:minmax(165px,1fr) minmax(0,2fr) }
+  .guidance {grid-column:1/-1}
+  .template-sample {grid-template-columns:1fr}
+}
+@media (max-width:740px) {
+  .detail-grid,.review-grid,.final-grid,.template-grid { grid-template-columns:minmax(0,1fr) }
+  .stage > div:first-child {border:0}
+  .flow-actions button {flex:1 0 100%}
+  .flow textarea {font-size:16px}
+  .paper,.paper-scroll {padding:10px}
+  .flow .review-grid button[aria-pressed] { display:inline-flex; width:auto; margin:4px; padding:7px }
+}
+
+.stage-project { display:flex; align-items:center; gap:14px }
+.stage-project .project-mark { padding-right:12px }
+.stage-project svg { width:62px; padding:12px; border-radius:10px }
+.report-format { text-align:center }
+.preview-tools { display:flex; align-items:center; gap:10px; background:#303748; color:white; padding:3px 12px; border-radius:7px 7px 0 0; margin-top:10px; font-size:12px }
+.preview-tools span { margin-right:auto; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.flow .preview-tools button[type] { border:0; color:white; padding:3px 6px; font-size:17px }
+.flow .preview-tools button:hover { background:#596680 }
+.preview-tools + .paper-scroll { margin:0 }

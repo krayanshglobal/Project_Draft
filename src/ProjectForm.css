@@ -1,0 +1,85 @@
+.project-page { margin-top: 6px }
+.project-page p { margin: 2px 0 0 }
+.project-page ol {
+  display: flex;
+  padding: 0 4%;
+  margin: 18px 0 22px;
+  list-style: none;
+}
+.project-page li {
+  flex: 1;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  font-weight: 500;
+  font-size: 13px;
+}
+.project-page li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  left: 50%;
+  top: 15px;
+  border-top: 2px solid #c5ccdc;
+}
+.project-page li b {
+  position: relative;
+  width: 32px;
+  line-height: 30px;
+  border-radius: 50%;
+  border: 1px solid #a6b2cb;
+  text-align: center;
+  color: #414966;
+  background: white;
+}
+.project-page [aria-current] b { background: #009e8b; border-color: #009e8b; color: white }
+.project-page [aria-current] span { background: #cef5ed; padding-inline: 16px; border-radius: 20px; font-weight: 650 }
+.project-form {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px 24px;
+}
+.project-intro, .project-actions, .project-details { grid-column: 1 / -1 }
+.project-intro { display: flex; align-items: flex-start; gap: 22px }
+.project-intro > div:last-child { flex: 1; min-width: 0 }
+.project-mark { padding-right: 20px; border-right: 1px solid #d3d9e6 }
+.project-mark svg { display: block; width: 98px; background: #e1f9f4; border-radius: 18px; padding: 18px }
+.project-form h2 { margin: 0 }
+.project-form p { margin-bottom: 14px }
+.project-form label { display: block; margin: 0; min-width: 0 }
+.project-form label span { color: #d02542 }
+.project-form :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 8px 12px;
+  min-height: 38px;
+  height: auto;
+  border-radius: 7px;
+  border: 1px solid #aeb9d1;
+  background: white;
+  color: inherit;
+  font: 500 14px/1.4 var(--sans);
+}
+.project-form textarea { margin-bottom: 16px; resize: vertical }
+.project-form :is(input, select, textarea):focus { outline: 2px solid #008d81; outline-offset: 1px }
+.project-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  border-top: 1px solid #dde2ec;
+  padding-top: 16px;
+  margin-top: 6px;
+}
+.project-actions button:first-child { border: 1px solid #252e91; color: #252e91; padding-inline: 26px; font-weight: 600 }
+@media (max-width: 680px) {
+  .project-form { grid-template-columns: minmax(0,1fr); gap: 12px }
+  .project-mark { display: none }
+  .project-page ol { padding: 0; margin: 14px 0 }
+  .project-page li { font-size: clamp(10px, 2.8vw, 12px) }
+  .project-page [aria-current] span { padding-inline: 6px }
+  .project-actions { flex-direction: column; gap: 8px }
+  .project-actions button { justify-content: center }
+  .project-form :is(input, select, textarea) { font-size: 16px }
+}

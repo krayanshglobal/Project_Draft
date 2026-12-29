@@ -1,0 +1,52 @@
+﻿.settings { container-type:inline-size }
+.settings .welcome { margin:6px 0 18px }
+.settings-tabs,.settings-heading,.privacy-item { display:flex; align-items:center }
+.settings-tabs { border:1px solid #d3dbea; border-radius:10px; overflow:hidden; background:white; margin-bottom:18px }
+.settings-tabs button {
+  flex:0 1 170px; justify-content:center; border-radius:0; padding:10px 8px;
+  border-right:1px solid #dbe1ef; border-bottom:3px solid transparent; font-weight:600;
+}
+.settings-tabs button[aria-pressed=true] { background:#dfe6ff; color:#181f83; border-bottom-color:#222b92 }
+.settings-grid { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:16px }
+.settings-grid .box { padding:clamp(14px,1.65cqw,22px) }
+.settings-heading { gap:12px; margin-bottom:15px }
+.settings-heading svg,.privacy-item > svg { background:#dff8f4; color:#005d61; width:46px; padding:9px; border-radius:10px }
+.settings-heading h2 { margin:0 }
+.settings-grid p { font-size:13px; margin:3px 0 }
+.settings-grid h3 { font-size:15px; margin:18px 0 4px }
+.settings-grid label { display:block; font-size:14px; margin-bottom:12px }
+.settings-grid input,.settings-grid select {
+  display:block; width:100%; min-width:0; margin-top:5px; height:39px; padding:0 12px;
+  border:1px solid #b7c0d4; background:white; border-radius:8px; color:inherit; font:500 14px var(--sans);
+}
+.settings-grid :is(input,select):focus { outline:2px solid #00877e }
+.settings-grid .solid { width:100%; margin-top:18px }
+.settings-grid [role=status] { color:#006858; margin-top:10px }
+.privacy-item { gap:12px; padding:12px; border-radius:12px; border:1px solid #d6ddea; margin-top:12px }
+.privacy-item h3 { margin:0 }
+.privacy-item p,.danger label span { font-size:12px; line-height:1.35 }
+.privacy-item > svg { width:38px; padding:8px }
+.privacy-item > button { border:1px solid #282e91; color:#1a207c; font-size:12px; gap:6px; font-weight:600; flex:none }
+.privacy-item button svg { width:17px }
+.danger { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:start }
+.danger > svg { color:#bc1824; background:#ffebee }
+.danger form { grid-column:1/-1; padding:12px; background:#fff3f3; border:1px solid #facbcd; border-radius:9px; display:block }
+.danger label span { display:block; font-weight:400; margin-block:4px 8px }
+.danger .solid { background:#c22430; margin:0; padding:8px }
+.danger .solid:hover { background:#aa1620 }
+.settings button:disabled { cursor:not-allowed; opacity:.68 }
+.settings-grid:has([hidden]) { grid-template-columns:minmax(0,1fr) }
+@container (max-width:760px) {
+  .settings-grid { grid-template-columns:minmax(0,1fr) }
+  .settings-tabs button { flex:1; font-size:13px; gap:6px }
+  .settings-tabs svg { width:18px }
+  .settings-grid input,.settings-grid select { font-size:16px }
+}
+@container (max-width:550px) {
+  .settings .welcome { flex-direction:column; align-items:stretch }
+  .settings-tabs button { flex-direction:column; padding:8px 4px }
+  .privacy-item:not(.danger) { display:grid; grid-template-columns:auto 1fr }
+  .privacy-item > button { grid-column:1/-1; justify-content:center }
+}
+
+

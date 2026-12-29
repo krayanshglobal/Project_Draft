@@ -1,0 +1,62 @@
+﻿.help-page { container-type:inline-size }
+.help-page .welcome { margin:6px 0 14px }
+.help-project, .help-search, .support-panel h2, .support-panel form > div {
+  display:flex; align-items:center; gap:12px;
+}
+.help-project {
+  border-radius:10px; background:#e2f7f3; padding:6px 15px;
+  font-weight:500; margin:0 0 15px;
+}
+.help-project .project-mark { display:block; padding-right:14px }
+.help-project .project-mark svg { width:30px; padding:0; background:none; border-radius:0 }
+.help-project select {
+  min-width:0; flex:1; color:inherit; background:transparent; border:none;
+  font:700 clamp(14px,1.7cqw,18px) var(--sans); text-overflow:ellipsis; padding:4px 0;
+}
+.help-search, .support-panel input, .support-panel textarea {
+  border:1px solid #acb8ce; border-radius:8px; width:100%; background:white;
+  padding:8px 12px; font:400 14px/1.4 var(--sans); color:inherit;
+}
+.help-search { padding:0 14px; margin-bottom:18px }
+.help-search input { height:38px; min-width:0; padding:0 }
+.help-search svg { width:18px }
+.help-search:focus-within,.support-panel :is(input,textarea):focus { outline:2px solid #00887b }
+.help-topics { display:grid; grid-auto-rows:1fr; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px }
+.help-topics button.box {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center;
+  gap:9px; padding:14px 10px; font-size:12px; line-height:1.4; min-height:92px;
+}
+.help-topics strong { font-size:14px; margin-bottom:5px; line-height:1.25 }
+.help-topics button svg { width:clamp(34px,4.6cqw,46px); padding:8px; background:#dcf8f3; color:#006964; border-radius:10px }
+.help-topics button span:last-child { font-size:16px }
+.help-topics button[aria-expanded=true] { border-color:#009987; background:#f3fffc }
+.help-page article { background:white; border:1px solid #d6deeb; border-radius:10px; margin-top:12px; padding:15px }
+.help-page article h3 { margin:0; font-size:15px }
+.help-page .support-panel { margin-top:20px; padding:0; overflow:hidden }
+.support-panel h2 { background:linear-gradient(100deg,#e7efff,#dbe5fa); margin:0; padding:9px 18px }
+.support-panel h2 svg { color:#21277c }
+.support-panel form { display:grid; grid-template-columns:minmax(0,1fr); gap:13px; padding:14px 18px }
+.support-panel label { margin:0 }
+.support-panel input,.support-panel textarea { display:block; margin-top:4px; height:auto }
+.support-panel textarea { resize:vertical; min-height:85px }
+.support-panel button { flex:none }
+.support-panel button svg { width:18px }
+.support-panel form span,.help-page article span { color:#53617a; font-size:12px }
+.support-panel [role=status] { color:#006858 }
+.help-page details { margin-top:16px }
+.help-page summary { cursor:pointer; font-weight:600 }
+.help-page details p { white-space:pre-wrap }
+@container (max-width:840px) {
+  .help-topics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@container (max-width:560px) {
+  .help-page .welcome,.support-panel form > div { flex-direction:column; align-items:stretch }
+  .help-page .welcome button,.support-panel button { min-height:44px }
+  .help-project { padding:8px; gap:7px }
+  .help-project .project-mark { padding-right:6px }
+  .help-page :is(input,textarea,select) { font-size:16px }
+  .help-topics button.box { grid-template-columns:1fr auto; align-content:start; padding:12px }
+  .help-topics button span:nth-child(2) { grid-row:2; grid-column:1/-1 }
+  .support-panel h2,.support-panel form { padding:12px }
+}
+

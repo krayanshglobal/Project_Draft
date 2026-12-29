@@ -1,0 +1,132 @@
+﻿.desk {
+  display:grid; grid-template-columns:clamp(180px,20vw,270px) minmax(0,1fr);
+  --mint: #c7f3eb;
+  min-height:100dvh; background:radial-gradient(ellipse 32% 12% at 100% 104%,var(--mint) 99%,transparent),white;
+  overflow-wrap:anywhere;
+}
+.desk button,.desk strong,.account-actions,.welcome,.meter,.steps div,.shortcuts .box {display:flex;align-items:center;gap:12px}
+.desk button {border:0;background:none;padding:8px;text-align:left;border-radius:9px}
+.desk button:hover {background:#e6f7f6;color:#17467b}
+.desk svg {width:22px;flex:none}
+.desk aside {background:#141b55;color:white;padding:24px 10px}
+.desk .wordmark {color:white;font-size:var(--brand-size);justify-content:center;margin-bottom:38px}
+.desk .wordmark span {color:#1ed1b8}
+.desk .wordmark svg {width:1.3em}
+.desk nav button {width:100%;padding:12px 14px;margin-bottom:5px}
+.desk nav button[aria-current] {background:#009e90;color:white;font-weight:600}
+.desk nav button:nth-child(4) {margin-top:32px}
+.workspace {
+  padding: 6px calc(2.2vw + max(0px, 50% - 675px)) 25px;
+  background: radial-gradient(ellipse 56% 82px at left -28px, var(--mint) 99%, transparent);
+}
+.desk .shortcuts span {text-align:left}
+.desk .records button {white-space:nowrap}
+.welcome {justify-content:space-between;margin:18px 0 22px}
+.desk h1 {font-size:var(--page-title)}
+.desk p {margin:5px 0;line-height:1.4}
+.desk .solid {background:#24298c;color:white;font-weight:600;justify-content:center;padding:10px 21px}
+.desk .solid:hover {background:#343faf;color:white}
+.welcome .solid {flex:none;font-size:14px}
+.overview,.shortcuts {display:grid;gap:16px;grid-template-columns:1.45fr 1fr}
+.desk .box {background:white;box-shadow:0 5px 14px #1726540e;border:1px solid #d6deeb;border-radius:12px;padding:clamp(14px,1.7vw,24px)}
+.desk h2 {font-size:var(--section-title);letter-spacing:-.02em;margin:0 0 9px}
+.current {display:flex;gap:18px;align-items:flex-start}
+.current>div:last-child {flex:1;min-width:0}
+.cover svg,.records svg,.shortcuts svg {background:#e0f9f5;color:#006168;width:38px;padding:6px;border-radius:10px}
+.cover svg {width:clamp(70px,8vw,110px);padding:14px;margin-top:12px}
+.desk small {font-size:12px;display:inline-block;background:#e1e8ff;color:#131947;padding:4px 10px;border-radius:7px;font-weight:600}
+.current p {margin-top:12px}
+.meter {margin:8px 0 16px;font-size:.9em}
+.meter progress {width:0;flex:1;height:13px;appearance:none;border:0}
+.meter progress::-webkit-progress-bar {background:#e5eaf4;border-radius:12px}
+.meter progress::-webkit-progress-value {background:#009d85;border-radius:12px}
+.steps div {margin-top:10px}
+.steps b {background:#cbf7ed;border-radius:50%;width:29px;line-height:29px;text-align:center}
+#projects {margin-top:20px}
+.desk .records {padding:0;overflow:hidden}
+.records>div {display:grid;grid-template-columns:2fr 1fr 1.4fr 1fr;align-items:center;justify-items:start;padding:12px 2%;gap:10px;font-size:.93em}
+.records>div:first-child {background:#e6ecfc}
+.records button,.desk .choice {border:1px solid #29318a;color:#29318a;padding:6px 16px;font-weight:600}
+.shortcuts {grid-template-columns:1fr 1fr 1.15fr;margin:22px 0}
+.shortcuts .box {padding:13px;font-size:12px;gap:9px}
+.shortcuts strong {font-size:14px;margin-bottom:4px}
+.shortcuts small {font-size:11px;white-space:nowrap;padding:5px}
+.desk em {font-size:.86em}
+.desk dialog {border:none;border-radius:16px;width:min(420px,94vw);padding:24px;color:inherit}
+.desk dialog::backdrop {background:#13174266}
+.desk .close {float:right;font-size:23px;padding:0 6px}
+.desk dialog form {display:block}
+.desk dialog :is(input,textarea,select) {display:block;width:100%;padding:10px;border:1px solid #bcc4da;border-radius:7px;margin:6px 0 14px;font:inherit;font-weight:400}
+.desk dialog input:focus {outline:2px solid teal}
+.desk dialog p,.desk .choice {margin:16px 0}
+@media(max-width:1060px){
+  .cover {display:none}
+  .shortcuts .box {flex-wrap:wrap}
+  .shortcuts span {flex:1;min-width:110px}
+}
+@media(max-width:860px){
+  .desk {display:block}
+  .desk aside {padding:10px}
+  .desk .wordmark {margin-bottom:8px}
+  .desk nav {display:flex;justify-content:center}
+  .desk nav button,.desk nav button:nth-child(4) {width:auto;margin:0;padding:7px 10px;flex-direction:column;gap:3px;font-size:12px}
+  .welcome {margin-top:6px}
+}
+@media(max-width:640px){
+  .desk nav button {flex:1;white-space:nowrap}
+  .desk nav button,.desk nav button:nth-child(4) {font-size:10px;padding:7px 4px}
+  .workspace {padding-inline:14px}
+  .welcome {align-items:start;flex-direction:column;gap:5px}
+  .overview,.shortcuts {grid-template-columns:1fr;gap:10px}
+  .records>div {grid-template-columns:1fr auto;padding:12px}
+  .records>div:first-child {display:none}
+  .desk .shortcuts .box {font-size:13px}
+}
+
+
+.account-actions {
+  position:relative; z-index:5; justify-content:flex-end; min-height:48px;
+  container-type:inline-size;
+}
+.account-control { position:relative }
+.profile-control { width:182px; max-width:65%; border-left:1px solid #d4dae7; padding-left:12px }
+.account-control > button { height:40px; background:#edf1fa; gap:8px; justify-content:center }
+.account-control > button[aria-expanded=true] { background:#dfe7fa }
+.bell-toggle { position:relative; width:40px }
+.profile-toggle { width:100%; max-width:100%; font-weight:600; padding-inline:10px }
+.profile-toggle span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.profile-toggle svg:first-child { width:30px; padding:5px; border-radius:50%; background:#8391a9; color:white; fill:white }
+.profile-toggle svg:last-child { width:15px; stroke-width:2.4 }
+.account-popup {
+  position:absolute; top:calc(100% + 7px); right:0; background:white; border:1px solid #d6dce7;
+  border-radius:12px; box-shadow:0 7px 20px #13224924; max-height:calc(100dvh - var(--menu-top, 70px)); overflow:auto; overscroll-behavior:contain;
+}
+.profile-options { width:182px; padding:4px 8px }
+.profile-options button { width:100%; padding:11px 7px; font-size:13px; font-weight:500; border-radius:5px }
+.profile-options button + button { border-top:1px solid #dce1ec }
+.profile-options svg { width:19px }
+.notices { width:min(296px,100cqw); padding:0 13px 12px }
+.notice-title,.notice-item { display:flex; gap:10px; align-items:center; padding:11px 0 }
+.notice-title { justify-content:space-between }
+.notice-title h2 { margin:0; font-size:16px }
+.notice-title button { background:#e0e8ff; color:#192568; font-size:12px; font-weight:600; padding:6px 9px }
+.notice-title button:disabled { background:#f0f2f7; color:#596579; cursor:default }
+.notice-item { border-top:1px solid #e0e5ef; align-items:flex-start }
+.notice-item svg { width:34px; padding:6px; color:#008b79; background:#dcf8f1; border-radius:8px }
+.notice-item + .notice-item svg { background:#e2eaff; color:#145884 }
+.notice-item strong { font-size:13px }
+.notice-item span { display:block; font-size:12px; line-height:1.4; color:#40506b; margin-top:2px }
+.unread-dot { width:7px; height:7px; background:#175dd8; border-radius:50%; flex:none; margin:5px 0 0 auto }
+.bell-toggle .unread-dot { position:absolute; top:1px; right:6px }
+.notices .solid { width:100%; margin-top:6px; font-size:13px; padding:8px }
+@container (max-width: 710px) {
+  .profile-control { max-width:205px }
+}
+@container (max-width: 529px) {
+  .account-control { position:static }
+  .profile-control { max-width:70% }
+  .profile-options { width:190px }
+  .account-popup { top:100% }
+}
+
+

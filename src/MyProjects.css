@@ -1,0 +1,77 @@
+﻿.library { container-type:inline-size }
+.library .filters, .filters label, .search-projects, .row-actions {
+  display:flex; align-items:center; gap:12px;
+}
+.library .filters { margin: 20px 0 30px; flex-wrap:wrap }
+.filters label, .search-projects {
+  height:42px; padding:0 14px; border:1px solid #aeb8cc; background:white; border-radius:9px;
+}
+.filters label { margin:0; font-size:14px; gap:6px; font-weight:600 }
+.filters select { min-width:94px; font:inherit; font-weight:500; color:inherit; background:white; border:none }
+.search-projects { width:min(100%,360px) }
+.search-projects input { height:100%; padding:0; min-width:0 }
+.search-projects:focus-within { outline:2px solid teal }
+.library svg:not(.project-mark svg) { width:19px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+.library table { width:100%; text-align:left; border:1px solid #d1daeb; border-radius:13px; border-spacing:0; background:white }
+.library th, .library td { padding:14px clamp(12px,2cqw,22px); vertical-align:middle }
+.library th { background:#e1e9fb; padding-block:11px; white-space:nowrap }
+.library th:first-child { border-radius:12px 0 0; width:38% }
+.library th:last-child { border-radius:0 12px 0 0; text-align:center; width:200px }
+.library tr+tr td { border-top:1px solid #e5ebf4 }
+.library strong { font-size:15px; overflow-wrap:anywhere }
+.library .project-mark { flex:none; display:block; border:none; padding:0 }
+.library .project-mark svg { width:49px; padding:9px; border-radius:10px }
+.library td small { min-width:64px; text-align:center; margin:0; white-space:nowrap }
+.library td:nth-child(3) { white-space:nowrap }
+.library .ready { background:#d7f7ed; color:#006457 }
+.row-actions { justify-content:flex-end }
+.row-actions > button:not(.solid) { justify-content:center; padding:6px 18px; border:1px solid #282d91; color:#191f78; font-weight:600 }
+.library td .row-actions { justify-content:center; gap:10px }
+.library td .row-actions > button, .library .row-menu > button {
+  flex:none;
+  justify-content:center;
+  height:40px;
+  padding:0;
+  white-space:nowrap;
+  overflow-wrap:normal;
+}
+.library td .row-actions > button { width:100px; gap:10px }
+.row-menu { position:relative; flex:none }
+.library .row-menu > button { width:40px; border:1px solid #ccd3df }
+.row-menu > button[aria-expanded=true] { background:#eef2ff; color:#24298c }
+.row-options { position:absolute; right:0; top:calc(100% + 6px); width:154px; z-index:2; border-radius:10px; background:white; padding:4px 8px; border:1px solid #d6dbe5; box-shadow:0 8px 20px #16234224 }
+.row-options button { width:100%; padding:9px; border-radius:4px }
+.row-options button:last-child { color:#ba2020; border-top:1px solid #e5ebf4 }
+.library .solid.Delete { background:#b21e26 }
+.library [role=status] { padding:24px; text-align:center }
+@container (max-width: 660px) {
+  .library table,.library tbody { display:block; border:none; background:none }
+  .library thead { display:none }
+  .library tr {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"title title" "date status" "actions actions";
+    gap:14px;
+    align-items:center;
+    border:1px solid #d1daeb;
+    border-radius:12px;
+    margin-bottom:12px;
+    background:white;
+    padding:14px;
+  }
+  .library td,.library tr+tr td { padding:0; border:0; min-width:0 }
+  .library td:first-child { grid-area:title }
+  .library td:nth-child(2) { grid-area:status }
+  .library td:nth-child(3) { grid-area:date; color:#53617d; font-size:12px; white-space:normal }
+  .library td:nth-child(3)::before { content:"Updated " }
+  .library td:last-child { grid-area:actions }
+  .library .filters { margin-bottom:16px }
+  .library .filters label,.library .search-projects { width:100% }
+  .filters select { flex:1 }
+  .library td .row-actions > button { flex:1; height:44px }
+  .library .row-menu > button { width:44px; height:44px }
+  .library .project-mark svg { width:40px; padding:7px }
+  .library strong { font-size:14px; gap:10px }
+  .library .welcome { align-items:stretch; flex-direction:column }
+  .library .welcome button { min-height:44px }
+}
